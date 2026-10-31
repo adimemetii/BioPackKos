@@ -4648,6 +4648,8 @@ Mundesh ta dizajnosh vetë
             return messages[type];
         }
 
+        const formNoticeStorageKey = 'biopackkos-form-notice';
+
         function submitForm(form) {
             const submitBtn = form.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerHTML;
@@ -4670,11 +4672,18 @@ Mundesh ta dizajnosh vetë
             })
             .then(response => {
                 if (response.ok) {
-                    showFormSuccess();
                     form.reset();
                     form.querySelectorAll('.is-valid').forEach(field => {
                         field.classList.remove('is-valid');
                     });
+
+                    try {
+                        sessionStorage.setItem(formNoticeStorageKey, 'success');
+                        window.location.reload();
+                    } catch (error) {
+                        // If storage is unavailable, still show the localized alert without reloading.
+                        showFormSuccess();
+                    }
                 } else {
                     showFormError();
                 }
@@ -4698,10 +4707,6 @@ Mundesh ta dizajnosh vetë
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             `;
             document.body.appendChild(alert);
-            
-            setTimeout(() => {
-                alert.remove();
-            }, 5000);
         }
         
         function showFormError() {
@@ -4714,11 +4719,24 @@ Mundesh ta dizajnosh vetë
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             `;
             document.body.appendChild(alert);
-            
-            setTimeout(() => {
-                alert.remove();
-            }, 5000);
         }
+
+        function showPendingFormAlert() {
+            let notice = null;
+
+            try {
+                notice = sessionStorage.getItem(formNoticeStorageKey);
+                sessionStorage.removeItem(formNoticeStorageKey);
+            } catch (error) {
+                return;
+            }
+
+            if (notice === 'success') {
+                showFormSuccess();
+            }
+        }
+
+        showPendingFormAlert();
     </script>
     
     <!-- Modal for catalog images -->
