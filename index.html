@@ -4679,11 +4679,12 @@ Mundesh ta dizajnosh vetë
 
                     try {
                         sessionStorage.setItem(formNoticeStorageKey, 'success');
-                        window.location.reload();
                     } catch (error) {
-                        // If storage is unavailable, still show the localized alert without reloading.
-                        showFormSuccess();
+                        // The URL hash below is the fallback when sessionStorage is unavailable.
                     }
+
+                    window.location.hash = 'contact-success';
+                    window.location.reload();
                 } else {
                     showFormError();
                 }
@@ -4723,15 +4724,23 @@ Mundesh ta dizajnosh vetë
 
         function showPendingFormAlert() {
             let notice = null;
+            const hasSuccessHash = window.location.hash === '#contact-success';
 
             try {
                 notice = sessionStorage.getItem(formNoticeStorageKey);
                 sessionStorage.removeItem(formNoticeStorageKey);
-            } catch (error) {
-                return;
-            }
+            } catch (error) {}
 
-            if (notice === 'success') {
+            if (notice === 'success' || hasSuccessHash) {
+                if (hasSuccessHash) {
+                    try {
+                        window.history.replaceState(
+                            null,
+                            document.title,
+                            `${window.location.pathname}${window.location.search}`
+                        );
+                    } catch (error) {}
+                }
                 showFormSuccess();
             }
         }
