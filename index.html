@@ -4610,6 +4610,44 @@ Mundesh ta dizajnosh vetë
             return isValid;
         }
         
+        const formMessages = {
+            sq: {
+                successTitle: 'Sukses!',
+                successMessage: 'Mesazhi juaj u dërgua me sukses. Do t\'ju kontaktojmë së shpejti.',
+                errorTitle: 'Gabim!',
+                errorMessage: 'Ka ndodhur një gabim. Ju lutem provoni përsëri.'
+            },
+            en: {
+                successTitle: 'Success!',
+                successMessage: 'Your message was sent successfully. We will contact you soon.',
+                errorTitle: 'Error!',
+                errorMessage: 'Something went wrong. Please try again.'
+            },
+            de: {
+                successTitle: 'Erfolg!',
+                successMessage: 'Ihre Nachricht wurde erfolgreich gesendet. Wir werden Sie bald kontaktieren.',
+                errorTitle: 'Fehler!',
+                errorMessage: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.'
+            },
+            fr: {
+                successTitle: 'Succès !',
+                successMessage: 'Votre message a été envoyé avec succès. Nous vous contacterons bientôt.',
+                errorTitle: 'Erreur !',
+                errorMessage: 'Une erreur s\'est produite. Veuillez réessayer.'
+            },
+            it: {
+                successTitle: 'Successo!',
+                successMessage: 'Il tuo messaggio è stato inviato con successo. Ti contatteremo presto.',
+                errorTitle: 'Errore!',
+                errorMessage: 'Si è verificato un errore. Riprova.'
+            }
+        };
+
+        function getFormMessage(type) {
+            const messages = formMessages[currentLang] || formMessages.en;
+            return messages[type];
+        }
+
         function submitForm(form) {
             const submitBtn = form.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerHTML;
@@ -4654,8 +4692,9 @@ Mundesh ta dizajnosh vetë
             const alert = document.createElement('div');
             alert.className = 'alert alert-success alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-5';
             alert.style.zIndex = '9999';
+            const message = getFormMessage('success');
             alert.innerHTML = `
-                <strong>Sukses!</strong> Mesazhi juaj u dërgua me sukses. Do t'ju kontaktojmë së shpejti.
+                <strong>${message.successTitle}</strong> ${message.successMessage}
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             `;
             document.body.appendChild(alert);
@@ -4669,8 +4708,9 @@ Mundesh ta dizajnosh vetë
             const alert = document.createElement('div');
             alert.className = 'alert alert-danger alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-5';
             alert.style.zIndex = '9999';
+            const message = getFormMessage('error');
             alert.innerHTML = `
-                <strong>Gabim!</strong> Ka ndodhur një gabim. Ju lutem provoni përsëri.
+                <strong>${message.errorTitle}</strong> ${message.errorMessage}
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             `;
             document.body.appendChild(alert);
