@@ -969,6 +969,147 @@
             background-color: rgba(102, 187, 106, 0.05);
         }
 
+        /* Contact form alerts */
+        .form-alert-container {
+            position: fixed;
+            top: 1.25rem;
+            left: 50%;
+            z-index: 11000;
+            display: flex;
+            width: min(92vw, 560px);
+            flex-direction: column;
+            gap: 0.75rem;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .form-alert {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 0.95rem 1rem;
+            border: 1px solid transparent;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(33, 37, 41, 0.16);
+            font-size: 0.95rem;
+            line-height: 1.45;
+            opacity: 0;
+            pointer-events: auto;
+            transform: translateY(-18px);
+            animation: formAlertSlideDown 0.35s ease-out forwards;
+        }
+
+        .form-alert-success {
+            color: #155724;
+            background: #eaf7ed;
+            border-color: #a9dfb2;
+        }
+
+        .form-alert-error {
+            color: #842029;
+            background: #fcebed;
+            border-color: #f1aeb5;
+        }
+
+        .form-alert-icon {
+            display: inline-flex;
+            flex: 0 0 1.5rem;
+            align-items: center;
+            justify-content: center;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .form-alert-success .form-alert-icon {
+            background: #2e9d4d;
+        }
+
+        .form-alert-error .form-alert-icon {
+            background: #c93645;
+        }
+
+        .form-alert-message {
+            flex: 1;
+            padding-top: 0.1rem;
+            font-weight: 600;
+        }
+
+        .form-alert-close {
+            flex: 0 0 auto;
+            padding: 0.1rem 0.25rem;
+            border: 0;
+            color: currentColor;
+            background: transparent;
+            font-size: 1.25rem;
+            line-height: 1;
+            opacity: 0.65;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .form-alert-close:hover,
+        .form-alert-close:focus-visible {
+            opacity: 1;
+            transform: scale(1.08);
+            outline: none;
+        }
+
+        .form-alert.is-dismissing {
+            animation: formAlertFadeOut 0.25s ease-in forwards;
+        }
+
+        @keyframes formAlertSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes formAlertFadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .form-alert-container {
+                top: 0.75rem;
+                width: calc(100vw - 1.5rem);
+            }
+
+            .form-alert {
+                padding: 0.85rem 0.9rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .form-alert {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+
+            .form-alert.is-dismissing {
+                animation: none;
+                opacity: 0;
+                transition: opacity 0.2s ease;
+            }
+        }
+
         /* Service Icons */
         .service-icon {
             color: var(--primary);
@@ -2802,6 +2943,7 @@
     </style>
 </head>
 <body>
+    <div id="formAlertContainer" class="form-alert-container" aria-live="polite" aria-atomic="false"></div>
    
 
     <!-- Navigation -->
@@ -3415,6 +3557,10 @@ Mundesh ta dizajnosh vetë
                 'message-label': 'Mesazhi',
                 'message-placeholder': 'Shkruaj mesazhin tënd këtu...',
                 'send-message': 'Dërgo Mesazhin',
+                'form-success': 'Të dhënat u dërguan me sukses!',
+                'form-error': 'Ndodhi një gabim. Ju lutem provoni përsëri.',
+                'form-close': 'Mbyll',
+                'form-sending': 'Duke dërguar...',
                 'footer-desc': 'Kompania lider në Kosovo për prodhimin e qeseve biodegradueshme, me fokus në teknologjinë e avancuar dhe mbrojtjen e mjedisit.',
                 'quick-links': 'Lidhje të Shpejta',
                 'products-footer': 'Produktet',
@@ -3538,6 +3684,10 @@ Mundesh ta dizajnosh vetë
                 'message-label': 'Message',
                 'message-placeholder': 'Write your message here...',
                 'send-message': 'Send Message',
+                'form-success': 'Your data has been sent successfully!',
+                'form-error': 'Something went wrong. Please try again.',
+                'form-close': 'Close',
+                'form-sending': 'Sending...',
                 'footer-desc': 'The leading company in Kosovo for the production of biodegradable bags, focusing on advanced technology and environmental protection.',
                 'quick-links': 'Quick Links',
                 'products-footer': 'Products',
@@ -3655,6 +3805,10 @@ Mundesh ta dizajnosh vetë
                 'message-label': 'Nachricht',
                 'message-placeholder': 'Schreiben Sie Ihre Nachricht hier...',
                 'send-message': 'Nachricht senden',
+                'form-success': 'Ihre Daten wurden erfolgreich gesendet!',
+                'form-error': 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.',
+                'form-close': 'Schließen',
+                'form-sending': 'Wird gesendet...',
                 'footer-desc': 'Das führende Unternehmen im Kosovo bei der Herstellung biologisch abbaubarer Taschen mit Fokus auf fortschrittliche Technologie und Umweltschutz.',
                 'quick-links': 'Schnelllinks',
                 'products-footer': 'Produkte',
@@ -3774,6 +3928,10 @@ Mundesh ta dizajnosh vetë
                 'message-label': 'Message',
                 'message-placeholder': 'Écrivez votre message ici...',
                 'send-message': 'Envoyer le message',
+                'form-success': 'Vos données ont été envoyées avec succès !',
+                'form-error': 'Une erreur s\'est produite. Veuillez réessayer.',
+                'form-close': 'Fermer',
+                'form-sending': 'Envoi en cours...',
                 'footer-desc': 'L\'entreprise leader au Kosovo pour la production de sacs biodégradables, en se concentrant sur la technologie avancée et la protection de l\'environnement.',
                 'quick-links': 'Liens rapides',
                 'products-footer': 'Produits',
@@ -3891,6 +4049,10 @@ Mundesh ta dizajnosh vetë
                 'message-label': 'Messaggio',
                 'message-placeholder': 'Scrivi il tuo messaggio qui...',
                 'send-message': 'Invia messaggio',
+                'form-success': 'I tuoi dati sono stati inviati con successo!',
+                'form-error': 'Si è verificato un errore. Riprova.',
+                'form-close': 'Chiudi',
+                'form-sending': 'Invio in corso...',
                 'footer-desc': 'L\'azienda leader nel Kosovo per la produzione di sacchetti biodegradabili, concentrandosi sulla tecnologia avanzata e sulla protezione ambientale.',
                 'quick-links': 'Link veloci',
                 'products-footer': 'Prodotti',
@@ -4273,6 +4435,9 @@ Mundesh ta dizajnosh vetë
             // Update title
             document.title = translations[currentLang]['site-title'];
 
+            // Keep any visible form alerts in sync with the selected language.
+            updateOpenAlertsLanguage();
+
             // Update AI chat language content
             updateAIChatLanguage();
             // Refresh the AI chat UI in the new language (welcome + suggestions + placeholder).
@@ -4610,45 +4775,66 @@ Mundesh ta dizajnosh vetë
             return isValid;
         }
         
-        const formMessages = {
-            sq: {
-                successTitle: 'Sukses!',
-                successMessage: 'Mesazhi juaj u dërgua me sukses. Do t\'ju kontaktojmë së shpejti.',
-                errorTitle: 'Gabim!',
-                errorMessage: 'Ka ndodhur një gabim. Ju lutem provoni përsëri.'
-            },
-            en: {
-                successTitle: 'Success!',
-                successMessage: 'Your message was sent successfully. We will contact you soon.',
-                errorTitle: 'Error!',
-                errorMessage: 'Something went wrong. Please try again.'
-            },
-            de: {
-                successTitle: 'Erfolg!',
-                successMessage: 'Ihre Nachricht wurde erfolgreich gesendet. Wir werden Sie bald kontaktieren.',
-                errorTitle: 'Fehler!',
-                errorMessage: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.'
-            },
-            fr: {
-                successTitle: 'Succès !',
-                successMessage: 'Votre message a été envoyé avec succès. Nous vous contacterons bientôt.',
-                errorTitle: 'Erreur !',
-                errorMessage: 'Une erreur s\'est produite. Veuillez réessayer.'
-            },
-            it: {
-                successTitle: 'Successo!',
-                successMessage: 'Il tuo messaggio è stato inviato con successo. Ti contatteremo presto.',
-                errorTitle: 'Errore!',
-                errorMessage: 'Si è verificato un errore. Riprova.'
-            }
-        };
-
-        function getFormMessage(type) {
-            const messages = formMessages[currentLang] || formMessages.en;
-            return messages[type];
+        function getTranslation(key) {
+            const language = translations[currentLang] || translations.en;
+            return language[key] || translations.en[key] || key;
         }
 
-        const formNoticeStorageKey = 'biopackkos-form-notice';
+        function dismissAlert(alertElement) {
+            if (!alertElement || alertElement.classList.contains('is-dismissing')) return;
+
+            alertElement.classList.add('is-dismissing');
+            window.setTimeout(() => alertElement.remove(), 250);
+        }
+
+        function updateOpenAlertsLanguage() {
+            document.querySelectorAll('#formAlertContainer .form-alert').forEach(alertElement => {
+                const translationKey = alertElement.getAttribute('data-translation-key');
+                const messageElement = alertElement.querySelector('.form-alert-message');
+                const closeButton = alertElement.querySelector('.form-alert-close');
+
+                if (translationKey && messageElement) {
+                    messageElement.textContent = getTranslation(translationKey);
+                }
+                if (closeButton) {
+                    closeButton.setAttribute('aria-label', getTranslation('form-close'));
+                }
+            });
+        }
+
+        function showAlert(type, translationKey) {
+            const container = document.getElementById('formAlertContainer');
+            if (!container) return;
+
+            const isSuccess = type === 'success';
+            const alertElement = document.createElement('div');
+            const iconElement = document.createElement('span');
+            const messageElement = document.createElement('span');
+            const closeButton = document.createElement('button');
+
+            alertElement.className = `form-alert ${isSuccess ? 'form-alert-success' : 'form-alert-error'}`;
+            alertElement.setAttribute('role', 'alert');
+            alertElement.setAttribute('aria-live', 'polite');
+            alertElement.setAttribute('data-translation-key', translationKey);
+
+            iconElement.className = 'form-alert-icon';
+            iconElement.setAttribute('aria-hidden', 'true');
+            iconElement.textContent = isSuccess ? '✓' : '✕';
+
+            messageElement.className = 'form-alert-message';
+            messageElement.textContent = getTranslation(translationKey);
+
+            closeButton.type = 'button';
+            closeButton.className = 'form-alert-close';
+            closeButton.setAttribute('aria-label', getTranslation('form-close'));
+            closeButton.innerHTML = '&times;';
+            closeButton.addEventListener('click', () => dismissAlert(alertElement));
+
+            alertElement.append(iconElement, messageElement, closeButton);
+            container.appendChild(alertElement);
+
+            window.setTimeout(() => dismissAlert(alertElement), 4500);
+        }
 
         function submitForm(form) {
             const submitBtn = form.querySelector('button[type="submit"]');
@@ -4656,7 +4842,7 @@ Mundesh ta dizajnosh vetë
            
             // Show loading state
             submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>' +
-                (currentLang === 'sq' ? 'Duke dërguar...' : 'Sending...');
+                getTranslation('form-sending');
             submitBtn.disabled = true;
             
             // Create form data
@@ -4676,76 +4862,19 @@ Mundesh ta dizajnosh vetë
                     form.querySelectorAll('.is-valid').forEach(field => {
                         field.classList.remove('is-valid');
                     });
-
-                    try {
-                        sessionStorage.setItem(formNoticeStorageKey, 'success');
-                    } catch (error) {
-                        // The URL hash below is the fallback when sessionStorage is unavailable.
-                    }
-
-                    window.location.hash = 'contact-success';
-                    window.location.reload();
+                    showAlert('success', 'form-success');
                 } else {
-                    showFormError();
+                    showAlert('error', 'form-error');
                 }
             })
             .catch(error => {
-                showFormError();
+                showAlert('error', 'form-error');
             })
             .finally(() => {
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
             });
         }
-        
-        function showFormSuccess() {
-            const alert = document.createElement('div');
-            alert.className = 'alert alert-success alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-5';
-            alert.style.zIndex = '9999';
-            const message = getFormMessage('success');
-            alert.innerHTML = `
-                <strong>${message.successTitle}</strong> ${message.successMessage}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            `;
-            document.body.appendChild(alert);
-        }
-        
-        function showFormError() {
-            const alert = document.createElement('div');
-            alert.className = 'alert alert-danger alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-5';
-            alert.style.zIndex = '9999';
-            const message = getFormMessage('error');
-            alert.innerHTML = `
-                <strong>${message.errorTitle}</strong> ${message.errorMessage}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            `;
-            document.body.appendChild(alert);
-        }
-
-        function showPendingFormAlert() {
-            let notice = null;
-            const hasSuccessHash = window.location.hash === '#contact-success';
-
-            try {
-                notice = sessionStorage.getItem(formNoticeStorageKey);
-                sessionStorage.removeItem(formNoticeStorageKey);
-            } catch (error) {}
-
-            if (notice === 'success' || hasSuccessHash) {
-                if (hasSuccessHash) {
-                    try {
-                        window.history.replaceState(
-                            null,
-                            document.title,
-                            `${window.location.pathname}${window.location.search}`
-                        );
-                    } catch (error) {}
-                }
-                showFormSuccess();
-            }
-        }
-
-        showPendingFormAlert();
     </script>
     
     <!-- Modal for catalog images -->
