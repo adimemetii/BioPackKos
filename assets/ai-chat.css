@@ -406,8 +406,8 @@
         .ai-chat-widget {
             --ai-toggle-size: 62px;
             position: fixed;
-            right: max(16px, env(safe-area-inset-right));
-            bottom: max(16px, env(safe-area-inset-bottom));
+            right: max(clamp(18px, 3vw, 40px), env(safe-area-inset-right));
+            bottom: max(clamp(20px, 3vw, 34px), env(safe-area-inset-bottom));
             z-index: 2100;
         }
 
@@ -491,8 +491,8 @@
         @media (max-width: 600px) {
             .ai-chat-widget {
                 --ai-toggle-size: 56px;
-                right: max(12px, env(safe-area-inset-right));
-                bottom: max(12px, env(safe-area-inset-bottom));
+                right: max(18px, env(safe-area-inset-right));
+                bottom: max(18px, env(safe-area-inset-bottom));
             }
 
             .ai-chat-container {

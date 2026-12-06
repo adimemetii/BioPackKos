@@ -3,8 +3,8 @@
    It provides one predictable source of truth for the shared page chrome and hero. */
 
 :root {
-    --site-header-height: 78px;
-    --site-header-height-mobile: 64px;
+    --site-header-height: 88px;
+    --site-header-height-mobile: 72px;
     --site-content-gutter: clamp(1rem, 3vw, 2rem);
 }
 
@@ -64,15 +64,15 @@ iframe {
     display: inline-flex;
     align-items: center;
     flex: 0 0 auto;
-    min-height: 48px;
+    min-height: 68px;
     margin: 0;
     padding: 0;
 }
 
 .site-header .navbar-brand img {
     display: block;
-    width: 52px;
-    height: 52px;
+    width: 68px;
+    height: 68px;
     max-height: none;
     object-fit: contain;
 }
@@ -166,8 +166,8 @@ main#main-content {
    can never flash into the document flow or appear inside the header. */
 .ai-chat-widget {
     position: fixed;
-    right: 16px;
-    bottom: max(16px, env(safe-area-inset-bottom));
+    right: max(clamp(18px, 3vw, 40px), env(safe-area-inset-right));
+    bottom: max(clamp(20px, 3vw, 34px), env(safe-area-inset-bottom));
     z-index: 2100;
 }
 
@@ -380,8 +380,8 @@ main#main-content > footer {
     }
 
     .site-header .navbar-brand img {
-        width: 44px;
-        height: 44px;
+        width: 54px;
+        height: 54px;
     }
 
     .site-header .control-buttons {
