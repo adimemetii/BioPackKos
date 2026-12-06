@@ -83,7 +83,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}img,svg{vertical-align:
 <noscript><link rel="stylesheet" href="assets/site.min.css"></noscript>
 <style>
     body {
-        padding-top: 80px;
+        padding-top: 0;
     }
 
     .navbar {
@@ -95,9 +95,79 @@ button,input,textarea{font:inherit}button{cursor:pointer}img,svg{vertical-align:
         max-height: 64px;
     }
 
+    .ai-chat-toggle {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .ai-chat-toggle .icon {
+        position: absolute;
+        pointer-events: none;
+        transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+    }
+
+    .ai-chat-toggle .icon-comments {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+
+    .ai-chat-toggle .icon-times {
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.65);
+    }
+
+    .ai-chat-widget.is-open .ai-chat-toggle .icon-comments {
+        opacity: 0;
+        transform: rotate(90deg) scale(0.65);
+    }
+
+    .ai-chat-widget.is-open .ai-chat-toggle .icon-times {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+
+    .ai-chat-container {
+        display: flex;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(12px) scale(0.96);
+        transform-origin: bottom right;
+        transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out, visibility 0s linear 0.25s;
+    }
+
+    .ai-chat-container.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+        transition-delay: 0s;
+    }
+
+    #home.hero {
+        margin-top: 0;
+    }
+
+    .bag-3d-container {
+        transform-origin: center;
+        will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ai-chat-toggle .icon,
+        .ai-chat-container {
+            transition: none;
+        }
+
+        .bag-3d-container {
+            animation: none !important;
+            will-change: auto;
+        }
+    }
+
     @media (max-width: 768px) {
         body {
-            padding-top: 64px;
+            padding-top: 0;
         }
 
         .navbar {
@@ -109,13 +179,31 @@ button,input,textarea{font:inherit}button{cursor:pointer}img,svg{vertical-align:
             max-height: 56px;
         }
 
+        #home.hero {
+            margin-top: 0;
+        }
+
         .hero-background {
             object-position: center top;
+        }
+
+        .bag-3d-container {
+            animation: beautifulRotate 12s ease-in-out infinite, beautifulFloat 6s ease-in-out infinite !important;
+            animation-play-state: running !important;
+            transform-origin: center;
+            will-change: transform;
         }
 
         .hero-overlay {
             background: rgba(255, 255, 255, 0.35);
             backdrop-filter: blur(4px);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .bag-3d-container {
+            animation: none !important;
+            will-change: auto;
         }
     }
 </style>
@@ -658,9 +746,10 @@ Mundesh ta dizajnosh vetë
     <div id="ai-chat-widget" class="ai-chat-widget" aria-live="polite">
         <button id="ai-chat-toggle" class="ai-chat-toggle" type="button" aria-label="Open AI Assistant" aria-expanded="false">
             <svg class="icon icon-comments" aria-hidden="true" focusable="false"><use href="#icon-comments"></use></svg>
+            <svg class="icon icon-times" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
             <span class="ai-chat-badge">AI</span>
         </button>
-        <div id="ai-chat-container" class="ai-chat-container" role="dialog" aria-modal="false" aria-label="BioPackKos AI Assistant" hidden>
+        <div id="ai-chat-container" class="ai-chat-container" role="dialog" aria-modal="false" aria-label="BioPackKos AI Assistant" aria-hidden="true">
             <div class="ai-chat-header">
                 <div class="ai-chat-header-content">
                     <svg class="icon icon-robot" aria-hidden="true" focusable="false"><use href="#icon-robot"></use></svg>

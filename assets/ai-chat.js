@@ -416,6 +416,7 @@
                 widget.classList.add('is-open');
                 container.classList.add('active');
                 container.removeAttribute('hidden');
+                container.setAttribute('aria-hidden', 'false');
                 toggle.setAttribute('aria-expanded', 'true');
                 toggle.setAttribute('aria-label', 'Close AI Assistant');
                 if (aiIsMobileViewport()) {
@@ -428,7 +429,7 @@
             } else {
                 widget.classList.remove('is-open');
                 container.classList.remove('active');
-                container.setAttribute('hidden', '');
+                container.setAttribute('aria-hidden', 'true');
                 toggle.setAttribute('aria-expanded', 'false');
                 toggle.setAttribute('aria-label', 'Open AI Assistant');
                 container.style.removeProperty('--ai-visual-height');

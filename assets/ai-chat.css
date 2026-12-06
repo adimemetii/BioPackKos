@@ -9,6 +9,8 @@
         .ai-chat-toggle {
             width: 60px;
             height: 60px;
+            min-width: 44px;
+            min-height: 44px;
             background: var(--gradient-primary);
             border-radius: 50%;
             display: flex;
@@ -28,9 +30,27 @@
             outline-offset: 2px;
         }
         .ai-chat-toggle:hover { transform: scale(1.08); box-shadow: 0 12px 35px rgba(102, 187, 106, 0.5); }
-        .ai-chat-toggle .icon-times { display: none; }
-        .ai-chat-widget.is-open .ai-chat-toggle .icon-comments { display: none; }
-        .ai-chat-widget.is-open .ai-chat-toggle .icon-times { display: inline; }
+        .ai-chat-toggle .icon {
+            position: absolute;
+            pointer-events: none;
+            transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+        }
+        .ai-chat-toggle .icon-comments {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+        .ai-chat-toggle .icon-times {
+            opacity: 0;
+            transform: rotate(-90deg) scale(0.65);
+        }
+        .ai-chat-widget.is-open .ai-chat-toggle .icon-comments {
+            opacity: 0;
+            transform: rotate(90deg) scale(0.65);
+        }
+        .ai-chat-widget.is-open .ai-chat-toggle .icon-times {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
 
         .ai-chat-badge {
             position: absolute;
@@ -58,13 +78,24 @@
             background: #ffffff;
             border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-            display: none;
+            display: flex;
             flex-direction: column;
             overflow: hidden;
             z-index: 99999;
-            animation: aiSlideUp 0.25s ease-out;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(12px) scale(0.96);
+            transform-origin: bottom right;
+            transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out, visibility 0s linear 0.25s;
         }
-        .ai-chat-container.active { display: flex; }
+        .ai-chat-container.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+            transition-delay: 0s;
+        }
         @keyframes aiSlideUp {
             from { opacity: 0; transform: translateY(12px); }
             to   { opacity: 1; transform: translateY(0); }
@@ -307,9 +338,8 @@
                 right: 16px;
                 bottom: calc(16px + env(safe-area-inset-bottom));
             }
-            .ai-chat-toggle { width: 54px; height: 54px; font-size: 20px; }
+            .ai-chat-toggle { width: 54px; height: 54px; min-width: 44px; min-height: 44px; font-size: 20px; }
             .ai-chat-badge { top: -4px; right: -4px; font-size: 9px; padding: 2px 5px; }
-            .ai-chat-widget.is-open .ai-chat-toggle { display: none; }
             .ai-chat-container {
                 position: fixed;
                 top: auto;
@@ -341,6 +371,13 @@
                 padding-bottom: calc(10px + env(safe-area-inset-bottom));
             }
             .ai-chat-input { font-size: 16px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ai-chat-toggle .icon,
+            .ai-chat-container {
+                transition: none;
+            }
         }
 
         @media (max-width: 379px) {

@@ -157,13 +157,13 @@ img, svg { vertical-align: middle; }
             -webkit-backdrop-filter: blur(20px);
             box-shadow: 0 4px 30px rgba(102, 187, 106, 0.15);
             transition: var(--transition);
-            padding: 1rem 0;
-            min-height: 100px;
+            padding: 0.5rem 0;
+            min-height: 80px;
             z-index: 2000;
         }
 
         .navbar.scrolled {
-            padding: 1rem 0;
+            padding: 0.5rem 0;
             box-shadow: 0 8px 40px rgba(102, 187, 106, 0.2);
         }
 
@@ -611,6 +611,8 @@ img, svg { vertical-align: middle; }
             height: 100%;
             position: relative;
             transform-style: preserve-3d;
+            transform-origin: center;
+            will-change: transform;
             animation: beautifulRotate 15s ease-in-out infinite, beautifulFloat 8s ease-in-out infinite;
             animation-play-state: paused;
         }
@@ -1209,6 +1211,11 @@ img, svg { vertical-align: middle; }
         }
 
         @media (prefers-reduced-motion: reduce) {
+            .bag-3d-container {
+                animation: none !important;
+                will-change: auto;
+            }
+
             .form-alert {
                 animation: none;
                 opacity: 1;
@@ -1751,12 +1758,12 @@ img, svg { vertical-align: middle; }
                 font-size: 0.7rem;
             }
 
-            .bag-3d-container {
-                animation: none !important;
-            }
-
             .hero-certification-card small {
                 font-size: 0.58rem;
+            }
+
+            .bag-3d-container {
+                animation-play-state: running !important;
             }
 
             .hero-certification-details {
@@ -2280,7 +2287,7 @@ img, svg { vertical-align: middle; }
             background-color: var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.8;
-            padding-top: 100px;
+            padding-top: 0;
         }
 
         /* Navigation */
@@ -2290,8 +2297,8 @@ img, svg { vertical-align: middle; }
             -webkit-backdrop-filter: blur(20px);
             box-shadow: 0 4px 30px rgba(102, 187, 106, 0.15);
             transition: var(--transition);
-            padding: 1rem 0;
-            min-height: 100px;
+            padding: 0.5rem 0;
+            min-height: 80px;
             z-index: 2000;
         }
 
