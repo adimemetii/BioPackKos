@@ -28,7 +28,7 @@
     <meta name="twitter:image" content="https://biopackkos.com/assets/optimized/newmali-1672.webp">
     <link rel="icon" type="image/webp" sizes="80x80" href="assets/optimized/logo-80.webp">
 <link rel="apple-touch-icon" href="assets/optimized/logo-160-q20.webp">
-    <link rel="preload" as="image" href="assets/responsive-background.jpg" imagesizes="100vw" media="(max-width: 768px)" type="image/jpeg" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/new-background.jpg" imagesizes="100vw" media="(max-width: 768px)" type="image/jpeg" fetchpriority="high">
     <link rel="preload" as="image" href="assets/optimized/newmali-1200.webp" imagesrcset="assets/optimized/newmali-1200.webp 1200w, assets/optimized/newmali-1672.webp 1672w" imagesizes="100vw" media="(min-width: 769px)" type="image/webp" fetchpriority="high">
 <link rel="preload" href="assets/fonts/Poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -82,7 +82,33 @@ button,input,textarea{font:inherit}button{cursor:pointer}img,svg{vertical-align:
     <link rel="preload" as="style" href="assets/site.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="assets/site.min.css"></noscript>
 <style>
+    body {
+        padding-top: 80px;
+    }
+
+    .navbar {
+        min-height: 80px;
+        padding: 0.5rem 0;
+    }
+
+    .navbar-brand img {
+        max-height: 64px;
+    }
+
     @media (max-width: 768px) {
+        body {
+            padding-top: 64px;
+        }
+
+        .navbar {
+            min-height: 64px;
+            padding: 0.25rem 0;
+        }
+
+        .navbar-brand img {
+            max-height: 56px;
+        }
+
         .hero-background {
             object-position: center top;
         }
@@ -148,7 +174,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}img,svg{vertical-align:
     <!-- Home Section -->
     <section id="home" class="section hero" aria-labelledby="hero-title">
             <picture class="hero-media">
-                <source media="(max-width: 768px)" srcset="assets/responsive-background.jpg" sizes="100vw">
+                <source media="(max-width: 768px)" srcset="assets/new-background.jpg" sizes="100vw">
                 <source type="image/webp" srcset="assets/optimized/newmali-1200.webp 1200w, assets/optimized/newmali-1672.webp 1672w" sizes="100vw">
                 <img class="hero-background" src="assets/newmali.jpg" srcset="assets/optimized/newmali-1200.webp 1200w, assets/optimized/newmali-1672.webp 1672w" sizes="100vw" width="1672" height="941" alt="" aria-hidden="true" fetchpriority="high" decoding="sync">
             </picture>
