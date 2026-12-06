@@ -429,6 +429,9 @@
             } else {
                 widget.classList.remove('is-open');
                 container.classList.remove('active');
+                if (document.activeElement && container.contains(document.activeElement)) {
+                    toggle.focus();
+                }
                 container.setAttribute('aria-hidden', 'true');
                 toggle.setAttribute('aria-expanded', 'false');
                 toggle.setAttribute('aria-label', 'Open AI Assistant');

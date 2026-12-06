@@ -12,11 +12,11 @@
             window.__biopackAILoading = new Promise((resolve, reject) => {
                 const style = document.createElement('link');
                 style.rel = 'stylesheet';
-                style.href = 'assets/ai-chat.min.css';
+                style.href = 'assets/ai-chat.css';
                 document.head.appendChild(style);
 
                 const script = document.createElement('script');
-                script.src = 'assets/ai-chat.min.js';
+                script.src = 'assets/ai-chat.js';
                 script.async = true;
                 script.onload = resolve;
                 script.onerror = reject;
@@ -852,7 +852,7 @@
         // Navbar scroll effect
         function initNavbarScroll() {
             const navbar = document.querySelector('.navbar');
-            let lastScroll = 0;
+            if (!navbar) return;
 
             window.addEventListener('scroll', () => {
                 const currentScroll = window.pageYOffset;
@@ -863,8 +863,7 @@
                     navbar.classList.remove('scrolled');
                 }
 
-                lastScroll = currentScroll;
-            });
+            }, { passive: true });
         }
 
         // Initialize
@@ -907,12 +906,14 @@
         function updateActiveNavLink() {
             const sections = document.querySelectorAll('section[id]');
             const navLinks = document.querySelectorAll('.nav-link');
+            const header = document.querySelector('.site-header');
+            const offset = (header ? header.offsetHeight : 0) + 24;
 
             let current = '';
             sections.forEach(section => {
                 const sectionTop = section.offsetTop;
                 const sectionHeight = section.clientHeight;
-                if (window.pageYOffset >= (sectionTop - 200)) {
+                if (window.pageYOffset >= (sectionTop - offset)) {
                     current = section.getAttribute('id');
                 }
             });
@@ -924,6 +925,8 @@
                 }
             });
         }
+
+        window.addEventListener('load', updateActiveNavLink, { once: true });
 
         // Add scroll event listener for active navigation
         window.addEventListener('scroll', updateActiveNavLink);

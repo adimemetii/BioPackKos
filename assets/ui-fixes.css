@@ -1,0 +1,416 @@
+/* BioPack KOS layout hardening
+   This layer is intentionally small and loaded after the legacy visual bundle.
+   It provides one predictable source of truth for the shared page chrome and hero. */
+
+:root {
+    --site-header-height: 78px;
+    --site-header-height-mobile: 64px;
+    --site-content-gutter: clamp(1rem, 3vw, 2rem);
+}
+
+html {
+    scroll-padding-top: calc(var(--site-header-height) + 1rem);
+}
+
+body {
+    max-width: 100%;
+    overflow-x: clip;
+    padding-top: 0 !important;
+}
+
+img,
+svg,
+video,
+iframe {
+    max-width: 100%;
+}
+
+/* The header owns the sticky positioning. Keeping the navbar in normal flow
+   prevents the hero and anchor targets from being hidden behind it. */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+    isolation: isolate;
+}
+
+.site-header .navbar {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    min-height: var(--site-header-height);
+    padding: 0;
+    background: rgba(253, 245, 230, 0.94);
+    border-bottom: 1px solid rgba(46, 125, 50, 0.12);
+    box-shadow: 0 8px 24px rgba(27, 94, 32, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.site-header .navbar.scrolled {
+    background: rgba(253, 245, 230, 0.98);
+    border-bottom-color: rgba(46, 125, 50, 0.2);
+    box-shadow: 0 10px 28px rgba(27, 94, 32, 0.14);
+}
+
+.site-header .navbar > .container {
+    min-height: var(--site-header-height);
+    padding-inline: var(--site-content-gutter);
+    gap: 1rem;
+}
+
+.site-header .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: 48px;
+    margin: 0;
+    padding: 0;
+}
+
+.site-header .navbar-brand img {
+    display: block;
+    width: 52px;
+    height: 52px;
+    max-height: none;
+    object-fit: contain;
+}
+
+.site-header .navbar-collapse {
+    align-items: center;
+    min-width: 0;
+}
+
+.site-header .navbar-nav {
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.site-header .navbar-nav .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    margin: 0;
+    padding: 0.55rem 0.8rem;
+    border-radius: 10px;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.site-header .navbar-nav .nav-link:hover,
+.site-header .navbar-nav .nav-link:focus-visible,
+.site-header .navbar-nav .nav-link.active {
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.site-header .navbar-nav .nav-link::after {
+    bottom: 0.2rem;
+    width: 0;
+}
+
+.site-header .navbar-nav .nav-link:hover::after,
+.site-header .navbar-nav .nav-link.active::after {
+    width: calc(100% - 1.6rem);
+}
+
+.site-header .control-buttons {
+    flex: 0 0 auto;
+    margin-left: 1rem;
+}
+
+.site-header .btn-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 68px;
+    min-height: 42px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.site-header .navbar-toggler {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid rgba(46, 125, 50, 0.2) !important;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.site-header .navbar-toggler .icon {
+    width: 24px;
+    height: 24px;
+}
+
+@media (min-width: 992px) {
+    .site-header .navbar-toggler {
+        display: none;
+    }
+}
+
+main#main-content {
+    min-width: 0;
+    overflow-x: clip;
+}
+
+/* The chat bundle is lazy-loaded. Keep its pre-load DOM inert so the panel
+   can never flash into the document flow or appear inside the header. */
+.ai-chat-widget {
+    position: fixed;
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 2100;
+}
+
+.ai-chat-container {
+    display: flex;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px) scale(0.96);
+}
+
+.ai-chat-container.active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.ai-chat-toggle .icon {
+    position: absolute;
+    pointer-events: none;
+    transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.ai-chat-toggle .icon-comments {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.ai-chat-toggle .icon-times {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.65);
+}
+
+.ai-chat-widget.is-open .ai-chat-toggle .icon-comments {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.65);
+}
+
+.ai-chat-widget.is-open .ai-chat-toggle .icon-times {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+main#main-content > section[id],
+main#main-content > footer {
+    scroll-margin-top: calc(var(--site-header-height) + 1rem);
+}
+
+/* Hero layout: the header is in flow, and the product column owns a bounded
+   stage. The bag can rotate inside that stage without ever reaching the nav. */
+#home.hero {
+    display: flex;
+    align-items: center;
+    min-height: max(600px, calc(100svh - var(--site-header-height)));
+    margin-top: 0 !important;
+    padding: clamp(3.5rem, 6vw, 5.75rem) 0;
+    overflow: clip;
+}
+
+#home.hero > .container,
+#home.hero > .container > .row {
+    width: 100%;
+}
+
+#home.hero > .container > .row {
+    align-items: center;
+}
+
+#home.hero > .container > .row > [class*="col-"] {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+#home.hero > .container > .row > .col-lg-6:first-child {
+    padding-top: 0 !important;
+}
+
+#home .hero-content {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+#home .bag-container {
+    width: min(38vw, 420px);
+    height: min(38vw, 420px);
+    margin: 0 auto;
+    top: 0;
+    overflow: visible;
+    isolation: isolate;
+}
+
+.bag-3d-container {
+    transform-origin: center;
+    will-change: transform;
+    animation: bagMotion 16s ease-in-out infinite;
+}
+
+@keyframes bagMotion {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(10deg) scale(0.98);
+    }
+
+    25% {
+        transform: translate3d(0, -10px, 0) rotateY(90deg) rotateX(14deg) scale(1.02);
+    }
+
+    50% {
+        transform: translate3d(0, -4px, 0) rotateY(180deg) rotateX(10deg) scale(0.98);
+    }
+
+    75% {
+        transform: translate3d(0, -10px, 0) rotateY(270deg) rotateX(14deg) scale(1.02);
+    }
+}
+
+/* Tablet layout stacks the bag after the content, which makes the safe gap
+   explicit instead of depending on viewport height. */
+@media (max-width: 991.98px) {
+    :root {
+        --site-header-height: var(--site-header-height-mobile);
+    }
+
+    .site-header .navbar > .container {
+        min-height: var(--site-header-height);
+    }
+
+    .site-header .navbar-collapse.show {
+        display: flex;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.8rem 0 0.35rem;
+        border-top: 1px solid rgba(46, 125, 50, 0.14);
+    }
+
+    .site-header .navbar-nav {
+        align-items: stretch;
+        gap: 0.2rem;
+    }
+
+    .site-header .navbar-nav .nav-link {
+        width: 100%;
+        justify-content: flex-start;
+        min-height: 44px;
+        padding-inline: 0.85rem;
+    }
+
+    .site-header .navbar-nav .nav-link:hover,
+    .site-header .navbar-nav .nav-link:focus-visible,
+    .site-header .navbar-nav .nav-link.active {
+        background: rgba(76, 175, 80, 0.12);
+    }
+
+    .site-header .navbar-nav .nav-link::after {
+        display: none;
+    }
+
+    .site-header .control-buttons {
+        width: 100%;
+        justify-content: flex-end;
+        margin: 0.75rem 0 0;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(46, 125, 50, 0.14);
+    }
+
+    #home.hero {
+        display: block;
+        min-height: auto;
+        padding: clamp(3rem, 7vw, 4.5rem) 0 3.5rem;
+    }
+
+    #home.hero > .container > .row > [class*="col-"] {
+        display: block;
+    }
+
+    #home .hero-content {
+        margin: 0 auto;
+    }
+
+    #home .bag-container {
+        width: min(70vw, 340px);
+        height: min(70vw, 340px);
+        margin: clamp(1.75rem, 5vw, 2.75rem) auto 0;
+    }
+}
+
+@media (max-width: 768px) {
+    #home.hero {
+        padding: 2.5rem 0 3rem;
+    }
+
+    #home .hero-content {
+        max-width: 540px;
+    }
+
+    #home .bag-container {
+        width: min(74vw, 280px);
+        height: min(74vw, 280px);
+        margin-top: 1.75rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .site-header .navbar > .container {
+        padding-inline: 0.8rem;
+    }
+
+    .site-header .navbar-brand img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .site-header .control-buttons {
+        justify-content: stretch;
+    }
+
+    .site-header .btn-control {
+        width: 100%;
+    }
+
+    #home.hero {
+        padding: 2rem 0 2.5rem;
+    }
+
+    #home .hero-content {
+        max-width: calc(100% - 1rem);
+        padding: 0.9rem;
+    }
+
+    #home .bag-container {
+        width: min(78vw, 220px);
+        height: min(78vw, 220px);
+        margin-top: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bag-3d-container {
+        animation: none !important;
+        will-change: auto;
+    }
+}

@@ -400,3 +400,132 @@
             .ai-chat-header { padding: 8px 10px; }
             .ai-chat-input-container { padding: 8px; }
         }
+
+        /* Final responsive positioning: the widget is always viewport-fixed,
+           and the panel is anchored above its toggle at every breakpoint. */
+        .ai-chat-widget {
+            --ai-toggle-size: 62px;
+            position: fixed;
+            right: max(16px, env(safe-area-inset-right));
+            bottom: max(16px, env(safe-area-inset-bottom));
+            z-index: 2100;
+        }
+
+        .ai-chat-toggle {
+            width: var(--ai-toggle-size);
+            height: var(--ai-toggle-size);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            box-shadow: 0 12px 28px rgba(27, 94, 32, 0.28), 0 0 0 6px rgba(76, 175, 80, 0.08);
+        }
+
+        .ai-chat-toggle:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 16px 34px rgba(27, 94, 32, 0.34), 0 0 0 8px rgba(76, 175, 80, 0.1);
+        }
+
+        .ai-chat-badge {
+            top: -2px;
+            right: -2px;
+            background: #1b5e20;
+            border-color: #fdf5e6;
+        }
+
+        .ai-chat-container {
+            position: absolute !important;
+            top: auto !important;
+            right: 0;
+            bottom: calc(var(--ai-toggle-size) + 16px);
+            left: auto;
+            width: min(390px, calc(100vw - 32px));
+            height: min(600px, max(220px, calc(100dvh - var(--site-header-height, 78px) - var(--ai-toggle-size) - 32px)));
+            max-height: calc(100dvh - var(--site-header-height, 78px) - var(--ai-toggle-size) - 32px);
+            border: 1px solid rgba(46, 125, 50, 0.14);
+            border-radius: 20px;
+            box-shadow: 0 24px 70px rgba(27, 61, 33, 0.24), 0 8px 24px rgba(27, 94, 32, 0.12);
+            transform-origin: bottom right;
+        }
+
+        .ai-chat-header {
+            padding: 14px 16px;
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+        }
+
+        .ai-chat-header-content .icon {
+            width: 26px;
+            height: 26px;
+            padding: 5px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .ai-chat-icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+        }
+
+        .ai-chat-messages {
+            padding: 16px;
+            background: #f5f8f5;
+        }
+
+        .ai-bot-message .ai-message-content {
+            border: 1px solid rgba(46, 125, 50, 0.1);
+        }
+
+        .ai-chat-input-container {
+            padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+            background: #fff;
+        }
+
+        .ai-chat-input {
+            border-color: rgba(46, 125, 50, 0.2);
+            background: #fbfdfb;
+        }
+
+        .ai-chat-send {
+            width: 44px;
+            height: 44px;
+        }
+
+        @media (max-width: 600px) {
+            .ai-chat-widget {
+                --ai-toggle-size: 56px;
+                right: max(12px, env(safe-area-inset-right));
+                bottom: max(12px, env(safe-area-inset-bottom));
+            }
+
+            .ai-chat-container {
+                right: 0;
+                bottom: calc(var(--ai-toggle-size) + 14px);
+                width: min(390px, calc(100vw - 24px));
+                height: min(560px, max(220px, calc(100dvh - var(--site-header-height, 64px) - var(--ai-toggle-size) - 26px)));
+                max-height: calc(100dvh - var(--site-header-height, 64px) - var(--ai-toggle-size) - 26px);
+                border-radius: 18px;
+            }
+
+            .ai-chat-header {
+                padding: 11px 12px;
+            }
+
+            .ai-chat-messages {
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 600px) and (max-height: 500px) {
+            .ai-chat-container {
+                top: auto !important;
+                bottom: calc(var(--ai-toggle-size) + 10px);
+                height: min(420px, max(180px, calc(100dvh - var(--site-header-height, 64px) - var(--ai-toggle-size) - 22px)));
+                max-height: calc(100dvh - var(--site-header-height, 64px) - var(--ai-toggle-size) - 22px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ai-chat-toggle,
+            .ai-chat-container,
+            .ai-chat-toggle .icon {
+                transition: none;
+            }
+        }
