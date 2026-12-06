@@ -405,10 +405,12 @@
            and the panel is anchored above its toggle at every breakpoint. */
         .ai-chat-widget {
             --ai-toggle-size: 62px;
-            position: fixed;
-            right: max(clamp(18px, 3vw, 40px), env(safe-area-inset-right));
-            bottom: max(clamp(20px, 3vw, 34px), env(safe-area-inset-bottom));
-            z-index: 2100;
+            position: fixed !important;
+            top: auto !important;
+            right: max(24px, env(safe-area-inset-right)) !important;
+            bottom: max(24px, env(safe-area-inset-bottom)) !important;
+            left: auto !important;
+            z-index: 2100 !important;
         }
 
         .ai-chat-toggle {
@@ -491,8 +493,8 @@
         @media (max-width: 600px) {
             .ai-chat-widget {
                 --ai-toggle-size: 56px;
-                right: max(18px, env(safe-area-inset-right));
-                bottom: max(18px, env(safe-area-inset-bottom));
+                right: max(18px, env(safe-area-inset-right)) !important;
+                bottom: max(18px, env(safe-area-inset-bottom)) !important;
             }
 
             .ai-chat-container {

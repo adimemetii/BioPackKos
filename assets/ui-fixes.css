@@ -164,11 +164,13 @@ main#main-content {
 
 /* The chat bundle is lazy-loaded. Keep its pre-load DOM inert so the panel
    can never flash into the document flow or appear inside the header. */
-.ai-chat-widget {
-    position: fixed;
-    right: max(clamp(18px, 3vw, 40px), env(safe-area-inset-right));
-    bottom: max(clamp(20px, 3vw, 34px), env(safe-area-inset-bottom));
-    z-index: 2100;
+#ai-chat-widget {
+    position: fixed !important;
+    top: auto !important;
+    right: max(24px, env(safe-area-inset-right)) !important;
+    bottom: max(24px, env(safe-area-inset-bottom)) !important;
+    left: auto !important;
+    z-index: 2100 !important;
 }
 
 .ai-chat-container {
@@ -335,6 +337,11 @@ main#main-content > footer {
         margin: 0.75rem 0 0;
         padding-top: 0.75rem;
         border-top: 1px solid rgba(46, 125, 50, 0.14);
+    }
+
+    #ai-chat-widget {
+        right: max(18px, env(safe-area-inset-right)) !important;
+        bottom: max(18px, env(safe-area-inset-bottom)) !important;
     }
 
     #home.hero {
