@@ -32,8 +32,13 @@
         .ai-chat-toggle:hover { transform: scale(1.08); box-shadow: 0 12px 35px rgba(102, 187, 106, 0.5); }
         .ai-chat-toggle .icon {
             position: absolute;
+            inset: 0;
+            width: 28px;
+            height: 28px;
+            margin: auto;
             pointer-events: none;
             transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+            transform-origin: center;
         }
         .ai-chat-toggle .icon-comments {
             opacity: 1;
@@ -404,7 +409,8 @@
         /* Final responsive positioning: the widget is always viewport-fixed,
            and the panel is anchored above its toggle at every breakpoint. */
         .ai-chat-widget {
-            --ai-toggle-size: 62px;
+            --ai-toggle-size: 64px;
+            --ai-icon-size: 28px;
             position: fixed !important;
             top: auto !important;
             right: max(24px, env(safe-area-inset-right)) !important;
@@ -492,9 +498,15 @@
 
         @media (max-width: 600px) {
             .ai-chat-widget {
-                --ai-toggle-size: 56px;
+                --ai-toggle-size: 58px;
+                --ai-icon-size: 26px;
                 right: max(18px, env(safe-area-inset-right)) !important;
                 bottom: max(18px, env(safe-area-inset-bottom)) !important;
+            }
+
+            .ai-chat-toggle .icon {
+                width: var(--ai-icon-size);
+                height: var(--ai-icon-size);
             }
 
             .ai-chat-container {

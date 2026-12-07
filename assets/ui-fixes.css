@@ -381,6 +381,15 @@ main#main-content > footer {
     }
 }
 
+/* The legacy inline mobile rule disabled the bag animation. Re-enable the
+   responsive motion while still honoring users who request reduced motion. */
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .bag-3d-container {
+        animation: bagMotion 16s ease-in-out infinite !important;
+        will-change: transform;
+    }
+}
+
 @media (max-width: 576px) {
     .site-header .navbar > .container {
         padding-inline: 0.8rem;
