@@ -416,6 +416,9 @@
             right: max(24px, env(safe-area-inset-right)) !important;
             bottom: max(24px, env(safe-area-inset-bottom)) !important;
             left: auto !important;
+            width: var(--ai-toggle-size);
+            height: var(--ai-toggle-size);
+            overflow: visible;
             z-index: 2100 !important;
         }
 
