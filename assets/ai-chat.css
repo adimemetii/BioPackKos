@@ -413,13 +413,13 @@
             --ai-icon-size: 28px;
             position: fixed !important;
             top: auto !important;
-            right: max(24px, env(safe-area-inset-right)) !important;
-            bottom: max(24px, env(safe-area-inset-bottom)) !important;
+            right: 20px !important;
+            bottom: calc(20px + env(safe-area-inset-bottom)) !important;
             left: auto !important;
             width: var(--ai-toggle-size);
             height: var(--ai-toggle-size);
             overflow: visible;
-            z-index: 2100 !important;
+            z-index: 2147483000 !important;
         }
 
         .ai-chat-toggle {
@@ -448,6 +448,7 @@
             bottom: calc(var(--ai-toggle-size) + 16px);
             left: auto;
             width: min(390px, calc(100vw - 32px));
+            max-width: calc(100vw - 32px);
             height: min(600px, max(220px, calc(100dvh - var(--site-header-height, 78px) - var(--ai-toggle-size) - 32px)));
             max-height: calc(100dvh - var(--site-header-height, 78px) - var(--ai-toggle-size) - 32px);
             border: 1px solid rgba(46, 125, 50, 0.14);
@@ -503,8 +504,8 @@
             .ai-chat-widget {
                 --ai-toggle-size: 58px;
                 --ai-icon-size: 26px;
-                right: max(18px, env(safe-area-inset-right)) !important;
-                bottom: max(18px, env(safe-area-inset-bottom)) !important;
+                right: 16px !important;
+                bottom: calc(16px + env(safe-area-inset-bottom)) !important;
             }
 
             .ai-chat-toggle .icon {
@@ -515,7 +516,8 @@
             .ai-chat-container {
                 right: 0;
                 bottom: calc(var(--ai-toggle-size) + 14px);
-                width: min(390px, calc(100vw - 24px));
+                width: min(390px, calc(100vw - 32px));
+                max-width: calc(100vw - 32px);
                 height: min(560px, max(220px, calc(100dvh - var(--site-header-height, 64px) - var(--ai-toggle-size) - 26px)));
                 max-height: calc(100dvh - var(--site-header-height, 64px) - var(--ai-toggle-size) - 26px);
                 border-radius: 18px;

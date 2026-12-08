@@ -10,11 +10,12 @@
 
 html {
     scroll-padding-top: calc(var(--site-header-height) + 1rem);
+    overflow-x: hidden;
 }
 
 body {
     max-width: 100%;
-    overflow-x: clip;
+    overflow-x: hidden;
     padding-top: 0 !important;
 }
 
@@ -169,13 +170,13 @@ main#main-content {
     --ai-icon-size: 28px;
     position: fixed !important;
     top: auto !important;
-    right: max(24px, env(safe-area-inset-right)) !important;
-    bottom: max(24px, env(safe-area-inset-bottom)) !important;
+    right: 20px !important;
+    bottom: calc(20px + env(safe-area-inset-bottom)) !important;
     left: auto !important;
     width: var(--ai-toggle-size);
     height: var(--ai-toggle-size);
     overflow: visible;
-    z-index: 2100 !important;
+    z-index: 2147483000 !important;
 }
 
 #ai-chat-toggle {
@@ -223,6 +224,7 @@ main#main-content {
     bottom: calc(var(--ai-toggle-size) + 16px);
     left: auto;
     width: min(390px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
     display: flex;
     visibility: hidden;
     opacity: 0;
@@ -306,6 +308,52 @@ main#main-content > footer {
     width: 100%;
     max-width: 540px;
     margin: 0 auto;
+    min-height: 520px;
+    padding: clamp(3rem, 5vw, 4rem) clamp(2rem, 3vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+#home .hero-content > h1,
+#home .hero-content > p,
+#home .hero-content > .hero-certification {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+#home .hero-content > .hero-quote {
+    margin: 0 !important;
+}
+
+#home .hero-certification {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    margin: 0;
+}
+
+#home .hero-certification-row {
+    gap: 1rem;
+    margin-bottom: 0;
+}
+
+#home .hero-certification-details {
+    margin: 0;
+    font-size: clamp(0.75rem, 1.1vw, 0.9rem) !important;
+    text-align: center;
+}
+
+#home .hero-certification-button {
+    width: 100%;
+    max-width: 320px;
+    min-height: 48px;
+    margin: 0 auto;
+    padding: 0.8rem 1.25rem;
+    font-size: clamp(0.9rem, 1.1vw, 1rem);
 }
 
 #home .bag-container {
@@ -321,6 +369,12 @@ main#main-content > footer {
     transform-origin: center;
     will-change: transform;
     animation: bagMotion 16s ease-in-out infinite;
+    animation-play-state: running;
+}
+
+.bag-front,
+.bag-back {
+    object-position: center center;
 }
 
 @keyframes bagMotion {
@@ -395,13 +449,14 @@ main#main-content > footer {
     #ai-chat-widget {
         --ai-toggle-size: 58px;
         --ai-icon-size: 26px;
-        right: max(18px, env(safe-area-inset-right)) !important;
-        bottom: max(18px, env(safe-area-inset-bottom)) !important;
+        right: 20px !important;
+        bottom: calc(20px + env(safe-area-inset-bottom)) !important;
     }
 
     #ai-chat-container {
         bottom: calc(var(--ai-toggle-size) + 14px);
-        width: min(390px, calc(100vw - 24px));
+        width: min(390px, calc(100vw - 32px));
+        max-width: calc(100vw - 32px);
     }
 
     #home.hero {
@@ -427,11 +482,53 @@ main#main-content > footer {
 
 @media (max-width: 768px) {
     #home.hero {
-        padding: 2.5rem 0 3rem;
+        display: flex;
+        align-items: center;
+        min-height: calc(100svh - var(--site-header-height));
+        padding: 2rem 0 3rem;
+    }
+
+    #ai-chat-widget {
+        --ai-toggle-size: 58px;
+        --ai-icon-size: 26px;
+        right: 16px !important;
+        bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+    }
+
+    #ai-chat-container {
+        bottom: calc(var(--ai-toggle-size) + 14px);
+        width: min(390px, calc(100vw - 32px));
+        max-width: calc(100vw - 32px);
+    }
+
+    #home.hero > .container {
+        padding-inline: 0;
+    }
+
+    #home.hero > .container > .row {
+        margin-inline: 0;
+    }
+
+    #home.hero > .container > .row > [class*="col-"] {
+        padding-inline: 0;
     }
 
     #home .hero-content {
         max-width: 540px;
+        width: calc(100% - 32px);
+        min-height: 520px;
+        padding: clamp(2rem, 7vw, 3rem) clamp(1rem, 5vw, 2rem);
+    }
+
+    #home .hero-certification-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    #home .hero-certification-card,
+    #home .hero-certification-logo-wrap {
+        width: 100%;
     }
 
     #home .bag-container {
@@ -464,8 +561,9 @@ main#main-content > footer {
     }
 
     #home .hero-content {
-        max-width: calc(100% - 1rem);
-        padding: 0.9rem;
+        width: calc(100% - 32px);
+        max-width: 540px;
+        padding: clamp(2rem, 8vw, 2.75rem) 1rem;
     }
 
     #home .bag-container {
