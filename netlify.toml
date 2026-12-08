@@ -26,3 +26,16 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# CSS and JavaScript filenames are intentionally stable, so allow browsers to
+# revalidate them when a new deploy changes their contents. The versioned URLs
+# in index.html and site.js also bust already-cached production assets.
+[[headers]]
+  for = "/assets/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

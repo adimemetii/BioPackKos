@@ -12,7 +12,7 @@
             window.__biopackAILoading = new Promise((resolve, reject) => {
                 const style = document.createElement('link');
                 style.rel = 'stylesheet';
-                style.href = 'assets/ai-chat.css';
+                style.href = 'assets/ai-chat.css?v=54af586';
                 document.head.appendChild(style);
 
                 const script = document.createElement('script');
