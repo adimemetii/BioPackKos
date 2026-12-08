@@ -166,7 +166,7 @@ main#main-content {
 /* The chat bundle is lazy-loaded. Keep its pre-load DOM inert so the panel
    can never flash into the document flow or appear inside the header. */
 #ai-chat-widget {
-    --ai-toggle-size: 64px;
+    --ai-toggle-size: 56px;
     --ai-icon-size: 28px;
     position: fixed !important;
     top: auto !important;
@@ -218,10 +218,10 @@ main#main-content {
 }
 
 .ai-chat-container {
-    position: absolute;
+    position: fixed;
     top: auto;
-    right: 0;
-    bottom: calc(var(--ai-toggle-size) + 16px);
+    right: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom) + var(--ai-toggle-size) + 16px);
     left: auto;
     width: min(390px, calc(100vw - 32px));
     max-width: calc(100vw - 32px);
@@ -308,13 +308,13 @@ main#main-content > footer {
     width: 100%;
     max-width: 540px;
     margin: 0 auto;
-    min-height: 520px;
-    padding: clamp(3rem, 5vw, 4rem) clamp(2rem, 3vw, 3rem);
+    min-height: 560px;
+    padding: clamp(3.5rem, 5vw, 4.5rem) clamp(2rem, 3vw, 3rem);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
+    gap: 1.25rem;
 }
 
 #home .hero-content > h1,
@@ -326,6 +326,17 @@ main#main-content > footer {
 
 #home .hero-content > .hero-quote {
     margin: 0 !important;
+}
+
+#home .hero-content > h1 {
+    width: 100%;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+#home .hero-content > p[data-translate="hero-description"] {
+    max-width: 440px;
+    line-height: 1.65;
 }
 
 #home .hero-certification {
@@ -363,6 +374,10 @@ main#main-content > footer {
     top: 0;
     overflow: visible;
     isolation: isolate;
+    left: auto;
+    right: auto;
+    transform: none;
+    max-width: calc(100vw - 32px);
 }
 
 .bag-3d-container {
@@ -393,6 +408,25 @@ main#main-content > footer {
 
     75% {
         transform: translate3d(0, -10px, 0) rotateY(270deg) rotateX(14deg) scale(1.02);
+    }
+}
+
+@keyframes bagMotionMobile {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotateY(0deg) scale(0.98);
+    }
+
+    25% {
+        transform: translate3d(0, -6px, 0) rotateY(90deg) scale(1.01);
+    }
+
+    50% {
+        transform: translate3d(0, -2px, 0) rotateY(180deg) scale(0.98);
+    }
+
+    75% {
+        transform: translate3d(0, -6px, 0) rotateY(270deg) scale(1.01);
     }
 }
 
@@ -447,14 +481,15 @@ main#main-content > footer {
     }
 
     #ai-chat-widget {
-        --ai-toggle-size: 58px;
+        --ai-toggle-size: 56px;
         --ai-icon-size: 26px;
         right: 20px !important;
         bottom: calc(20px + env(safe-area-inset-bottom)) !important;
     }
 
     #ai-chat-container {
-        bottom: calc(var(--ai-toggle-size) + 14px);
+        right: 20px;
+        bottom: calc(20px + env(safe-area-inset-bottom) + var(--ai-toggle-size) + 14px);
         width: min(390px, calc(100vw - 32px));
         max-width: calc(100vw - 32px);
     }
@@ -489,14 +524,15 @@ main#main-content > footer {
     }
 
     #ai-chat-widget {
-        --ai-toggle-size: 58px;
+        --ai-toggle-size: 56px;
         --ai-icon-size: 26px;
         right: 16px !important;
         bottom: calc(16px + env(safe-area-inset-bottom)) !important;
     }
 
     #ai-chat-container {
-        bottom: calc(var(--ai-toggle-size) + 14px);
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom) + var(--ai-toggle-size) + 14px);
         width: min(390px, calc(100vw - 32px));
         max-width: calc(100vw - 32px);
     }
@@ -516,8 +552,8 @@ main#main-content > footer {
     #home .hero-content {
         max-width: 540px;
         width: calc(100% - 32px);
-        min-height: 520px;
-        padding: clamp(2rem, 7vw, 3rem) clamp(1rem, 5vw, 2rem);
+        min-height: clamp(520px, 72svh, 580px);
+        padding: clamp(3rem, 7vw, 4rem) clamp(1rem, 5vw, 2rem);
     }
 
     #home .hero-certification-row {
@@ -532,9 +568,13 @@ main#main-content > footer {
     }
 
     #home .bag-container {
-        width: min(74vw, 280px);
-        height: min(74vw, 280px);
-        margin-top: 1.75rem;
+        width: min(62vw, 220px);
+        height: clamp(170px, 27vh, 220px);
+        margin: 1.75rem auto 0;
+    }
+
+    #home .bag-3d-container {
+        animation: bagMotionMobile 16s ease-in-out infinite;
     }
 }
 
@@ -563,13 +603,14 @@ main#main-content > footer {
     #home .hero-content {
         width: calc(100% - 32px);
         max-width: 540px;
-        padding: clamp(2rem, 8vw, 2.75rem) 1rem;
+        min-height: clamp(520px, 72svh, 580px);
+        padding: clamp(3rem, 8vw, 3.75rem) 1rem;
     }
 
     #home .bag-container {
-        width: min(78vw, 220px);
-        height: min(78vw, 220px);
-        margin-top: 1.5rem;
+        width: min(62vw, 200px);
+        height: clamp(168px, 27vh, 200px);
+        margin: 1.75rem auto 0;
     }
 }
 

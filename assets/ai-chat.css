@@ -409,7 +409,7 @@
         /* Final responsive positioning: the widget is always viewport-fixed,
            and the panel is anchored above its toggle at every breakpoint. */
         .ai-chat-widget {
-            --ai-toggle-size: 64px;
+            --ai-toggle-size: 56px;
             --ai-icon-size: 28px;
             position: fixed !important;
             top: auto !important;
@@ -442,10 +442,10 @@
         }
 
         .ai-chat-container {
-            position: absolute !important;
+            position: fixed !important;
             top: auto !important;
-            right: 0;
-            bottom: calc(var(--ai-toggle-size) + 16px);
+            right: 20px !important;
+            bottom: calc(20px + env(safe-area-inset-bottom) + var(--ai-toggle-size) + 16px) !important;
             left: auto;
             width: min(390px, calc(100vw - 32px));
             max-width: calc(100vw - 32px);
@@ -502,7 +502,7 @@
 
         @media (max-width: 600px) {
             .ai-chat-widget {
-                --ai-toggle-size: 58px;
+                --ai-toggle-size: 56px;
                 --ai-icon-size: 26px;
                 right: 16px !important;
                 bottom: calc(16px + env(safe-area-inset-bottom)) !important;
@@ -514,8 +514,9 @@
             }
 
             .ai-chat-container {
-                right: 0;
-                bottom: calc(var(--ai-toggle-size) + 14px);
+                position: fixed !important;
+                right: 16px !important;
+                bottom: calc(16px + env(safe-area-inset-bottom) + var(--ai-toggle-size) + 14px) !important;
                 width: min(390px, calc(100vw - 32px));
                 max-width: calc(100vw - 32px);
                 height: min(560px, max(220px, calc(100dvh - var(--site-header-height, 64px) - var(--ai-toggle-size) - 26px)));
@@ -535,7 +536,7 @@
         @media (max-width: 600px) and (max-height: 500px) {
             .ai-chat-container {
                 top: auto !important;
-                bottom: calc(var(--ai-toggle-size) + 10px);
+                bottom: calc(16px + env(safe-area-inset-bottom) + var(--ai-toggle-size) + 10px) !important;
                 height: min(420px, max(180px, calc(100dvh - var(--site-header-height, 64px) - var(--ai-toggle-size) - 22px)));
                 max-height: calc(100dvh - var(--site-header-height, 64px) - var(--ai-toggle-size) - 22px);
             }
